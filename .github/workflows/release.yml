@@ -1,0 +1,42 @@
+name: Release
+
+# incorta-ai-plugins pushes this repository's marketplace and one annotated tag per plugin
+# version it newly lists, `<plugin>-v<version>`, after npm has that version. The tag's message
+# is the version's CHANGELOG section; this turns it into the GitHub Release.
+
+on:
+  push:
+    tags: ['*-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git for-each-ref "refs/tags/${TAG}" --format='%(contents)' > notes.md
+          plugin="${TAG%-v*}"
+          version="${TAG##*-v}"
+          {
+            echo
+            echo "Install or update: \`claude plugin install ${plugin}@incorta-plugins\`, or"
+            echo "\`claude plugin update ${plugin}@incorta-plugins\`. The package is"
+            echo "[\`@incorta/${plugin}@${version}\`](https://www.npmjs.com/package/@incorta/${plugin}/v/${version})."
+          } >> notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" --title "${plugin} ${version}" --notes-file notes.md --verify-tag
+          fi

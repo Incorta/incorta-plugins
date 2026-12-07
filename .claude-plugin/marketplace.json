@@ -1,0 +1,49 @@
+{
+  "name": "incorta-plugins",
+  "description": "Incorta's Claude Code plugins. They call the core MCP server of an Incorta tenant (https://<host>/incorta/mcp/<tenant>).",
+  "owner": {
+    "name": "Incorta"
+  },
+  "plugins": [
+    {
+      "name": "incorta-data-engineer",
+      "description": "Data and BI engineering workflows on Incorta: survey, model, load, verify, diagnose. The base of the data engineering toolkit.",
+      "category": "data",
+      "source": {
+        "source": "npm",
+        "package": "@incorta/incorta-data-engineer",
+        "version": "0.11.1"
+      }
+    },
+    {
+      "name": "incorta-load-optimizer",
+      "description": "Why a load or load plan takes as long as it does, and the changes that would shorten it, ranked.",
+      "category": "data",
+      "source": {
+        "source": "npm",
+        "package": "@incorta/incorta-load-optimizer",
+        "version": "0.5.2"
+      }
+    },
+    {
+      "name": "incorta-mv-migration",
+      "description": "Move Spark materialized views to Incorta SQL in place, each one only after its output is proven identical.",
+      "category": "data",
+      "source": {
+        "source": "npm",
+        "package": "@incorta/incorta-mv-migration",
+        "version": "0.1.1"
+      }
+    },
+    {
+      "name": "incorta-schema-migration",
+      "description": "Bulk update the data sets of physical tables: validate them, move Fusion or CData tables, or a change you describe, with a dry run and an undo journal.",
+      "category": "data",
+      "source": {
+        "source": "npm",
+        "package": "@incorta/incorta-schema-migration",
+        "version": "0.1.1"
+      }
+    }
+  ]
+}
