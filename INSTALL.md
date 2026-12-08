@@ -17,15 +17,16 @@ not the analytics address: that one answers a web page, this one answers JSON.
 ## Before you start
 
 * **Claude Code**, signed in.
-* **An Incorta release with the core MCP server and its core tools.** An older release has no
-  `/incorta/mcp/` endpoint, or lacks the tools the skills name.
+* **Incorta 8.3 or later, with the core MCP server and its core tools.** An older release has no
+  `/incorta/mcp/` endpoint, or lacks the tools the skills name. When a session starts, each
+  plugin reads the cluster's version and tells you whether it is compatible.
 * **The MCP server switched on for the tenant**, in the CMC: the tenant's **MCP Server**
   settings. Their **Tools** setting turns tool groups on and off; see *CMC groups* below.
 * **[`uv`](https://docs.astral.sh/uv/) on your PATH.** `incorta-data-engineer` and
   `incorta-load-optimizer` each start a small local MCP server with `uv run`; the first start downloads its pinned Python dependencies.
 * **`npm` on your PATH** (it comes with [Node.js](https://nodejs.org/)). Each plugin is the npm
   package `@incorta/<plugin>`, and Claude Code fetches it with your npm client; no package script
-  runs and nothing is installed globally.
+  runs and nothing is installed globally. The version check runs on the `node` that comes with it.
 
 ## Install
 
@@ -84,6 +85,13 @@ is missing.
 | Data Sets | **no** | `incorta-schema-migration` (`update_data_set`) |
 
 ## Check it worked
+
+Start a session. Its first lines say whether the cluster is compatible, for example
+*"Incorta v8.3-2026.8-<build> on <host> is compatible with the Incorta plugins."* A cluster on
+an older release is named as not compatible; Claude says so again before the first Incorta
+task. *"Could not read the Incorta version"* means the cluster did not answer
+`https://<host>/incorta/version.html` with its version, for example while it is asleep. Behind
+a proxy, a cluster the check cannot reach is not mentioned.
 
 Ask: *"List the schemas in this tenant."* The answer comes from `list_schemas`. For the load
 optimizer, ask it to analyse a recent schema load. The first call answers at once with an

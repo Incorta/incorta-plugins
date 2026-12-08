@@ -17,7 +17,7 @@ which Claude Code fetches with your npm client.
 
 ## Install
 
-You need Claude Code, `npm` on your PATH, and [`uv`](https://docs.astral.sh/uv/) on your PATH
+You need Claude Code, Incorta 8.3 or later, `npm` on your PATH, and [`uv`](https://docs.astral.sh/uv/) on your PATH
 (two plugins start a small local MCP server with it). Then, in a Claude Code session:
 
 ```
