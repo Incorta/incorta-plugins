@@ -10,10 +10,10 @@ which Claude Code fetches with your npm client.
 
 | Plugin | Version | What it does |
 |---|---|---|
-| `incorta-data-engineer` | 0.11.1 | Data and BI engineering workflows on Incorta: survey, model, load, verify, diagnose. The base of the data engineering toolkit. |
-| `incorta-load-optimizer` | 0.5.2 | Why a load or load plan takes as long as it does, and the changes that would shorten it, ranked. |
-| `incorta-mv-migration` | 0.1.1 | Move Spark materialized views to Incorta SQL in place, each one only after its output is proven identical. |
-| `incorta-schema-migration` | 0.1.1 | Bulk update the data sets of physical tables: validate them, move Fusion or CData tables, or a change you describe, with a dry run and an undo journal. |
+| `incorta-data-engineer` | 0.12.0 | Data and BI engineering workflows on Incorta: survey, model, load, verify, diagnose. The base of the data engineering toolkit. |
+| `incorta-load-optimizer` | 0.6.0 | Why a load or load plan takes as long as it does, and the changes that would shorten it, ranked. |
+| `incorta-mv-migration` | 0.2.0 | Move Spark materialized views to Incorta SQL in place, each one only after its output is proven identical. |
+| `incorta-schema-migration` | 0.2.0 | Bulk update the data sets of physical tables: validate them, move Fusion or CData tables, or a change you describe, with a dry run and an undo journal. |
 
 ## Install
 
