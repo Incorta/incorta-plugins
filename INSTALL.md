@@ -26,6 +26,8 @@ not the analytics address: that one answers a web page, this one answers JSON.
 * **`npm` on your PATH** (it comes with [Node.js](https://nodejs.org/)). The plugin is the npm
   package `@incorta/incorta-data-engineer`, and Claude Code fetches it with your npm client; no package script
   runs and nothing is installed globally. The version check runs on the `node` that comes with it.
+  Claude on the web and Claude Desktop take the plugin as a zip instead
+  ([Claude on the web and Claude Desktop](#claude-on-the-web-and-claude-desktop)).
 
 ## Install
 
@@ -63,6 +65,42 @@ give `https://<host>/incorta/mcp/<tenant>`. Every other skill works without it, 
 analysis says so when it is missing. Change it later in `/config`.
 
 Run `/reload-plugins`, or start a new session.
+
+## Claude on the web and Claude Desktop
+
+The marketplace installs in Claude Code. Claude on the web and Claude Desktop install no plugin
+from npm, so their **Add marketplace** refuses `Incorta/incorta-plugins` with *"1 plugin failed
+validation"*: upload the plugin as a zip instead. Build it in `bash` with `curl`, `tar`, and
+`zip` or `python3`; on Windows, in WSL or Git Bash:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Incorta/incorta-plugins/main/plugin-zip.sh | bash -s -- incorta-data-engineer
+```
+
+It writes `incorta-data-engineer-<version>.zip` in the current directory, from the npm package
+of the latest version; another version goes after the plugin name. Then:
+
+1. **Connect the tenant's core MCP server** as a custom connector, `https://<host>/incorta/mcp/<tenant>`,
+   and sign in to Incorta when asked. On Pro and Max: **Customize > Connectors**, **+ Add**, **Add
+   custom connector**. On Team and Enterprise an owner adds it in **Organization settings >
+   Connectors**, and each member connects it in **Customize > Connectors**. Claude reaches it
+   from Anthropic's cloud, not from your machine, so the endpoint must answer from the internet
+   on port 443; behind a VPN or a firewall, Anthropic's IP addresses must be let through.
+2. **Upload the plugin**: in **Customize**, **Plugins**, **Add > Upload plugin**, and pick the zip.
+
+To update, build the zip of the new version and upload it again; the CHANGELOG says what each
+version brings.
+
+What loads there:
+
+| Part of the plugin | Chat | Cowork |
+|---|---|---|
+| The skills | yes | yes |
+| The agents `schema-auditor` and `mv-reviewer`, and the version check when a session starts | no | yes |
+| The local server `incorta-data-engineer` (`compare_snapshots`, for `verify-a-tenant-after-a-change`) | no | only when Cowork runs on your computer, with `uv` on its PATH |
+| The local server `incorta-load-optimizer` (`analyze_load` and `render_load_report`, for `optimize-a-tenant-load`) | no | no: it needs **Incorta MCP endpoint**, which Cowork does not ask for |
+
+The load analysis runs in Claude Code only.
 
 ## CMC groups
 

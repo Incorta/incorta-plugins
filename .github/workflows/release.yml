@@ -34,6 +34,13 @@ jobs:
             echo "Install or update: \`claude plugin install ${plugin}@incorta-plugins\`, or"
             echo "\`claude plugin update ${plugin}@incorta-plugins\`. The package is"
             echo "[\`@incorta/${plugin}@${version}\`](https://www.npmjs.com/package/@incorta/${plugin}/v/${version})."
+            echo
+            echo "For Claude on the web or Claude Desktop, build the zip to upload"
+            echo "([INSTALL.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/INSTALL.md#claude-on-the-web-and-claude-desktop)):"
+            echo
+            echo '```bash'
+            echo "curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/plugin-zip.sh | bash -s -- ${plugin} ${version}"
+            echo '```'
           } >> notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes-file notes.md

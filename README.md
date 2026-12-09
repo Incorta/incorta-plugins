@@ -22,6 +22,14 @@ You need Claude Code, Incorta 8.3 or later, `npm` on your PATH, and [`uv`](https
 /plugin install incorta-data-engineer@incorta-plugins
 ```
 
+Claude on the web and Claude Desktop take a plugin as a zip, which
+[`plugin-zip.sh`](plugin-zip.sh) builds from its npm package
+([INSTALL.md](INSTALL.md#claude-on-the-web-and-claude-desktop)):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Incorta/incorta-plugins/main/plugin-zip.sh | bash -s -- incorta-data-engineer
+```
+
 With `incorta-load-optimizer`, `incorta-mv-migration` or `incorta-schema-migration` installed,
 uninstall them first: they are now part of `incorta-data-engineer`
 ([INSTALL.md](INSTALL.md#from-the-three-earlier-plugins)).
