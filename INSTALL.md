@@ -1,8 +1,7 @@
 # Install, update, uninstall
 
-Everything you do from your own machine, in one place, for the plugins of the data engineering
-toolkit in the Incorta marketplace: `incorta-data-engineer`, `incorta-load-optimizer`,
-`incorta-mv-migration` and `incorta-schema-migration`.
+Everything you do from your own machine, in one place, for the data engineering toolkit in the
+Incorta marketplace: the plugin `incorta-data-engineer`.
 
 ## The two values
 
@@ -18,17 +17,20 @@ not the analytics address: that one answers a web page, this one answers JSON.
 
 * **Claude Code**, signed in.
 * **Incorta 8.3 or later, with the core MCP server and its core tools.** An older release has no
-  `/incorta/mcp/` endpoint, or lacks the tools the skills name. When a session starts, each
+  `/incorta/mcp/` endpoint, or lacks the tools the skills name. When a session starts, the
   plugin reads the cluster's version and tells you whether it is compatible.
 * **The MCP server switched on for the tenant**, in the CMC: the tenant's **MCP Server**
   settings. Their **Tools** setting turns tool groups on and off; see *CMC groups* below.
-* **[`uv`](https://docs.astral.sh/uv/) on your PATH.** `incorta-data-engineer` and
-  `incorta-load-optimizer` each start a small local MCP server with `uv run`; the first start downloads its pinned Python dependencies.
-* **`npm` on your PATH** (it comes with [Node.js](https://nodejs.org/)). Each plugin is the npm
-  package `@incorta/<plugin>`, and Claude Code fetches it with your npm client; no package script
+* **[`uv`](https://docs.astral.sh/uv/) on your PATH.** The plugin starts two small local MCP
+  servers with `uv run`; the first start downloads their pinned Python dependencies.
+* **`npm` on your PATH** (it comes with [Node.js](https://nodejs.org/)). The plugin is the npm
+  package `@incorta/incorta-data-engineer`, and Claude Code fetches it with your npm client; no package script
   runs and nothing is installed globally. The version check runs on the `node` that comes with it.
 
 ## Install
+
+With `incorta-load-optimizer`, `incorta-mv-migration` or `incorta-schema-migration` installed,
+follow [From the three earlier plugins](#from-the-three-earlier-plugins) instead.
 
 ### 1. Connect the tenant's core MCP server
 
@@ -50,18 +52,15 @@ In a Claude Code session:
 /plugin marketplace add Incorta/incorta-plugins
 ```
 
-### 3. Install the plugins
+### 3. Install the plugin
 
 ```
 /plugin install incorta-data-engineer@incorta-plugins
-/plugin install incorta-load-optimizer@incorta-plugins
-/plugin install incorta-mv-migration@incorta-plugins
-/plugin install incorta-schema-migration@incorta-plugins
 ```
 
-Install only the ones you need. `incorta-load-optimizer`, `incorta-mv-migration` and `incorta-schema-migration` depend on
-`incorta-data-engineer` and install it too. When `incorta-load-optimizer` is enabled, it asks for **Incorta MCP endpoint**: give `https://<host>/incorta/mcp/<tenant>`.
-Change it later in `/config`.
+When it is enabled, it asks for **Incorta MCP endpoint**, which the load analysis signs in to:
+give `https://<host>/incorta/mcp/<tenant>`. Every other skill works without it, and the load
+analysis says so when it is missing. Change it later in `/config`.
 
 Run `/reload-plugins`, or start a new session.
 
@@ -80,9 +79,9 @@ is missing.
 | SQL | yes, with the SQL engine configured | the steps that use `run_sql` |
 | Dashboards & Insights | yes (deleting off) | `trace-a-dashboard-to-its-data`, `publish-an-answer-to-a-dashboard`, `diagnose-a-number-that-does-not-reconcile` |
 | Data Modeling | **no** | `add-a-table-or-a-schema`, `fix-a-join-or-a-column`, `discover-a-model-from-a-source`, `land-a-new-reporting-requirement` |
-| Materialized Views | **no** | `build-a-materialized-view`; `incorta-mv-migration` (`translate_mv`, `compare_mv`, `migrate_mv`, `migrate_mvs`) |
-| Data Loading | **no** | `run-and-verify-a-load`; `incorta-load-optimizer` (`get_load_timeline`, `get_load_plan`) |
-| Data Sets | **no** | `incorta-schema-migration` (`update_data_set`) |
+| Materialized Views | **no** | `build-a-materialized-view`; `move-materialized-views-to-incorta-sql` (`translate_mv`, `compare_mv`, `migrate_mv`, `migrate_mvs`) |
+| Data Loading | **no** | `run-and-verify-a-load`; `optimize-a-tenant-load` (`get_load_timeline`, `get_load_plan`) |
+| Data Sets | **no** | `bulk-update-data-sets` (`update_data_set`) |
 
 ## Check it worked
 
@@ -94,11 +93,11 @@ task. *"Could not read the Incorta version"* means the cluster did not answer
 a proxy, a cluster the check cannot reach is not mentioned.
 
 Ask: *"List the schemas in this tenant."* The answer comes from `list_schemas`. For the load
-optimizer, ask it to analyse a recent schema load. The first call answers at once with an
+analysis, ask it to analyse a recent schema load. The first call answers at once with an
 Incorta sign-in address (and opens it in a browser where it can): approve there, then ask
 again. The sign-in is kept, and refreshed without a browser from then on.
 
-### The load optimizer over SSH
+### The load analysis over SSH
 
 After you approve, the browser returns to `http://127.0.0.1:33418/callback` on the machine
 Claude Code runs on, which waits for it for ten minutes. When that machine is remote, forward
@@ -112,29 +111,42 @@ In a session, `/plugin marketplace update incorta-plugins`; or from your shell:
 
 ```bash
 claude plugin update incorta-data-engineer@incorta-plugins
-claude plugin update incorta-load-optimizer@incorta-plugins
-claude plugin update incorta-mv-migration@incorta-plugins
-claude plugin update incorta-schema-migration@incorta-plugins
 ```
 
-A plugin updates only when its version changed; the CHANGELOG of each plugin says what each
-version brings.
+The plugin updates only when its version changed; its CHANGELOG says what each version brings.
 
-## Another tenant
+### From the three earlier plugins
 
-Replace the core MCP server (`claude mcp remove incorta`, then step 1 with the new address),
-and change **Incorta MCP endpoint** of `incorta-load-optimizer` in `/config`. The load
-optimizer keeps one sign-in per endpoint.
-
-## Uninstall
+Until its 0.13.0, `incorta-data-engineer` was one of four plugins, with `incorta-load-optimizer`,
+`incorta-mv-migration` and `incorta-schema-migration`; it now holds all four. The other three
+are no longer released, and the marketplace no longer lists them. With any of them installed,
+uninstall them first, before updating, or their skills and local servers load twice:
 
 ```bash
 claude plugin uninstall incorta-load-optimizer@incorta-plugins
 claude plugin uninstall incorta-mv-migration@incorta-plugins
 claude plugin uninstall incorta-schema-migration@incorta-plugins
+claude plugin marketplace update incorta-plugins
+claude plugin install incorta-data-engineer@incorta-plugins
+```
+
+With `incorta-data-engineer` already installed, run
+`claude plugin update incorta-data-engineer@incorta-plugins` in place of the last command.
+
+The load analysis asks you to sign in to Incorta again the first time you use it.
+
+## Another tenant
+
+Replace the core MCP server (`claude mcp remove incorta`, then step 1 with the new address),
+and change **Incorta MCP endpoint** of `incorta-data-engineer` in `/config`. The load
+analysis keeps one sign-in per endpoint.
+
+## Uninstall
+
+```bash
 claude plugin uninstall incorta-data-engineer@incorta-plugins
 claude plugin marketplace remove incorta-plugins
 claude mcp remove incorta
 ```
 
-Uninstalling removes each plugin's data directory, which holds the load optimizer's sign-in.
+Uninstalling removes the plugin's data directory, which holds the load analysis's sign-in.

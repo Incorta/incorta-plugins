@@ -7,42 +7,12 @@
   "plugins": [
     {
       "name": "incorta-data-engineer",
-      "description": "Data and BI engineering workflows on Incorta: survey, model, load, verify, diagnose. The base of the data engineering toolkit.",
+      "description": "The data engineering toolkit: survey, model, load, verify and diagnose an Incorta tenant, rank what would shorten a load, move materialized views to Incorta SQL, and bulk update data sets.",
       "category": "data",
       "source": {
         "source": "npm",
         "package": "@incorta/incorta-data-engineer",
-        "version": "0.12.0"
-      }
-    },
-    {
-      "name": "incorta-load-optimizer",
-      "description": "Why a load or load plan takes as long as it does, and the changes that would shorten it, ranked.",
-      "category": "data",
-      "source": {
-        "source": "npm",
-        "package": "@incorta/incorta-load-optimizer",
-        "version": "0.6.0"
-      }
-    },
-    {
-      "name": "incorta-mv-migration",
-      "description": "Move Spark materialized views to Incorta SQL in place, each one only after its output is proven identical.",
-      "category": "data",
-      "source": {
-        "source": "npm",
-        "package": "@incorta/incorta-mv-migration",
-        "version": "0.2.0"
-      }
-    },
-    {
-      "name": "incorta-schema-migration",
-      "description": "Bulk update the data sets of physical tables: validate them, move Fusion or CData tables, or a change you describe, with a dry run and an undo journal.",
-      "category": "data",
-      "source": {
-        "source": "npm",
-        "package": "@incorta/incorta-schema-migration",
-        "version": "0.2.0"
+        "version": "0.13.0"
       }
     }
   ]
