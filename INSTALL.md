@@ -60,9 +60,10 @@ In a Claude Code session:
 /plugin install incorta-data-engineer@incorta-plugins
 ```
 
-When it is enabled, it asks for **Incorta MCP endpoint**, which the load analysis signs in to:
-give `https://<host>/incorta/mcp/<tenant>`. Every other skill works without it, and the load
-analysis says so when it is missing. Change it later in `/config`.
+It may ask for **Incorta MCP endpoint**, which the load analysis signs in to. Leave it empty:
+the load analysis then uses the address of the core MCP server you added in step 1, the one
+named `incorta`. Give `https://<host>/incorta/mcp/<tenant>` only for a server with another name
+or another tenant; change it later in `/config`.
 
 Run `/reload-plugins`, or start a new session.
 
@@ -98,7 +99,7 @@ What loads there:
 | The skills | yes | yes |
 | The agents `schema-auditor` and `mv-reviewer`, and the version check when a session starts | no | yes |
 | The local server `incorta-data-engineer` (`compare_snapshots`, for `verify-a-tenant-after-a-change`) | no | only when Cowork runs on your computer, with `uv` on its PATH |
-| The local server `incorta-load-optimizer` (`analyze_load` and `render_load_report`, for `optimize-a-tenant-load`) | no | no: it needs **Incorta MCP endpoint**, which Cowork does not ask for |
+| The local server `incorta-load-optimizer` (`analyze_load` and `render_load_report`, for `optimize-a-tenant-load`) | no | not tested: it needs **Incorta MCP endpoint**, which Cowork does not ask for, or a Claude Code MCP server named `incorta` on the same computer |
 
 The load analysis runs in Claude Code only.
 
@@ -115,10 +116,10 @@ is missing.
 | Data Discovery | yes | every skill; `analyze_load` and `render_load_report` (scripts and readers) |
 | Data Analysis | yes | the skills that read numbers; the data half of `verify-a-tenant-after-a-change` |
 | SQL | yes, with the SQL engine configured | the steps that use `run_sql` |
-| Dashboards & Insights | yes (deleting off) | `trace-a-dashboard-to-its-data`, `publish-an-answer-to-a-dashboard`, `diagnose-a-number-that-does-not-reconcile` |
-| Data Modeling | **no** | `add-a-table-or-a-schema`, `fix-a-join-or-a-column`, `discover-a-model-from-a-source`, `land-a-new-reporting-requirement` |
-| Materialized Views | **no** | `build-a-materialized-view`; `move-materialized-views-to-incorta-sql` (`translate_mv`, `compare_mv`, `migrate_mv`, `migrate_mvs`) |
-| Data Loading | **no** | `run-and-verify-a-load`; `optimize-a-tenant-load` (`get_load_timeline`, `get_load_plan`) |
+| Dashboards & Insights | yes (deleting off) | `diagnose-a-number-that-does-not-reconcile`, `land-a-new-reporting-requirement` |
+| Data Modeling | **no** | `fix-a-join-or-a-column`, `discover-a-model-from-a-source`, `land-a-new-reporting-requirement` |
+| Materialized Views | **no** | `move-materialized-views-to-incorta-sql` (`translate_mv`, `compare_mv`, `migrate_mv`, `migrate_mvs`) |
+| Data Loading | **no** | `optimize-a-tenant-load` (`get_load_timeline`, `get_load_plan`) |
 | Data Sets | **no** | `bulk-update-data-sets` (`update_data_set`) |
 
 ## Check it worked
@@ -176,8 +177,8 @@ The load analysis asks you to sign in to Incorta again the first time you use it
 ## Another tenant
 
 Replace the core MCP server (`claude mcp remove incorta`, then step 1 with the new address),
-and change **Incorta MCP endpoint** of `incorta-data-engineer` in `/config`. The load
-analysis keeps one sign-in per endpoint.
+and, if you set **Incorta MCP endpoint** of `incorta-data-engineer`, change it in `/config`
+too. The load analysis keeps one sign-in per endpoint.
 
 ## Uninstall
 

@@ -10,7 +10,7 @@ which Claude Code fetches with your npm client.
 
 | Plugin | Version | What it does |
 |---|---|---|
-| `incorta-data-engineer` | 0.13.0 | The data engineering toolkit: survey, model, load, verify and diagnose an Incorta tenant, rank what would shorten a load, move materialized views to Incorta SQL, and bulk update data sets. |
+| `incorta-data-engineer` | 0.14.0 | What the Incorta core MCP server cannot do on its own: rank what would shorten a load, check how a tenant is modelled, prove a tenant unchanged after a change, move materialized views to Incorta SQL, bulk update data sets, and diagnose a figure that does not reconcile. |
 
 ## Install
 
