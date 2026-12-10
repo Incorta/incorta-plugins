@@ -10,7 +10,7 @@ which Claude Code fetches with your npm client.
 
 | Plugin | Version | What it does |
 |---|---|---|
-| `incorta-data-engineer` | 0.14.0 | What the Incorta core MCP server cannot do on its own: rank what would shorten a load, check how a tenant is modelled, prove a tenant unchanged after a change, move materialized views to Incorta SQL, bulk update data sets, and diagnose a figure that does not reconcile. |
+| `incorta-data-engineer` | 0.14.1 | What the Incorta core MCP server cannot do on its own: rank what would shorten a load, check how a tenant is modelled, prove a tenant unchanged after a change, move materialized views to Incorta SQL, bulk update data sets, and diagnose a figure that does not reconcile. |
 
 ## Install
 
